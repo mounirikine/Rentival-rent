@@ -1,0 +1,125 @@
+<?php
+
+return [
+    'bank_transfer' => [
+        'bank_name' => env('RENTIVA_BANK_NAME', 'Rentiva Business Bank'),
+        'account_name' => env('RENTIVA_BANK_ACCOUNT_NAME', 'Rentiva SaaS'),
+        'rib' => env('RENTIVA_BANK_RIB', '001 234 567890123456789 12'),
+        'iban' => env('RENTIVA_BANK_IBAN', 'MA64 0112 3400 0000 1234 5678 901'),
+        'swift' => env('RENTIVA_BANK_SWIFT', 'RTIVMAMC'),
+        'instructions' => [
+            'Use your agency name as the bank transfer reference.',
+            'Upload a clear payment proof after completing the transfer.',
+            'Your subscription remains pending until a super admin validates the payment.',
+        ],
+    ],
+    'subscription_statuses' => [
+        'pending_payment',
+        'proof_submitted',
+        'under_review',
+        'active',
+        'rejected',
+        'suspended',
+        'expired',
+    ],
+    'agency_statuses' => [
+        'pending',
+        'active',
+        'suspended',
+        'rejected',
+    ],
+    'reservation_statuses' => [
+        'draft',
+        'pending',
+        'confirmed',
+        'ongoing',
+        'completed',
+        'cancelled',
+        'no_show',
+        'expired',
+    ],
+    'vehicle_statuses' => [
+        'available',
+        'reserved',
+        'rented',
+        'preparation',
+        'maintenance',
+        'breakdown',
+        'out_of_service',
+        'sold',
+        'archived',
+    ],
+    'contract_statuses' => [
+        'draft',
+        'active',
+        'completed',
+        'cancelled',
+        'closed',
+    ],
+    'payment_statuses' => [
+        'pending',
+        'paid',
+        'partial',
+        'failed',
+        'refunded',
+    ],
+    'deposit_statuses' => [
+        'pending',
+        'collected',
+        'partially_returned',
+        'returned',
+        'retained',
+    ],
+    'maintenance_statuses' => [
+        'scheduled',
+        'in_progress',
+        'completed',
+        'cancelled',
+    ],
+    'support_statuses' => [
+        'open',
+        'pending',
+        'answered',
+        'closed',
+    ],
+    'support_priorities' => [
+        'low',
+        'medium',
+        'high',
+        'urgent',
+    ],
+    'default_roles' => [
+        'Super Admin' => ['access super admin'],
+        'Owner' => [
+            'view dashboard', 'manage branches', 'manage users', 'manage roles', 'manage clients',
+            'manage vehicles', 'manage reservations', 'manage contracts', 'manage payments',
+            'manage deposits', 'manage maintenance', 'manage drivers', 'manage expenses',
+            'manage reports', 'manage settings', 'manage documents', 'manage subscriptions',
+            'manage support tickets', 'view activity logs',
+        ],
+        'Manager' => [
+            'view dashboard', 'manage branches', 'manage users', 'manage clients', 'manage vehicles',
+            'manage reservations', 'manage contracts', 'manage payments', 'manage deposits',
+            'manage maintenance', 'manage drivers', 'manage expenses', 'manage reports',
+            'manage documents', 'manage support tickets', 'view activity logs',
+        ],
+        'Reservation Agent' => [
+            'view dashboard', 'manage clients', 'manage reservations', 'manage contracts',
+            'manage documents', 'manage support tickets',
+        ],
+        'Accountant' => [
+            'view dashboard', 'manage payments', 'manage deposits', 'manage expenses',
+            'manage reports', 'manage support tickets',
+        ],
+        'Fleet Manager' => [
+            'view dashboard', 'manage vehicles', 'manage maintenance', 'manage drivers',
+            'manage documents', 'manage reservations',
+        ],
+        'Driver' => [
+            'view dashboard',
+        ],
+        'Viewer' => [
+            'view dashboard',
+        ],
+    ],
+];
